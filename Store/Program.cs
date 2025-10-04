@@ -9,6 +9,7 @@ namespace Store
     {
         static void Main(string[] args)
         {
+
         }
     }
 }
