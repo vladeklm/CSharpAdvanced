@@ -1,9 +1,10 @@
-﻿using Store;
+﻿using Store.CommandParser;
 
 namespace StoreTests
 {
     public class UnitTest
     {
+
         [Fact]
         public void TestValidSet()
         {

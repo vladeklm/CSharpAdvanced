@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Mail;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Store
+﻿namespace Store.CommandParser
 {
     public static class CommandParser
     {
@@ -36,8 +28,8 @@ namespace Store
 
             if (keyIndexes.end == line.Length)
             {
-                if (CommandNames.GET.GetString().AsSpan().SequenceEqual(command) 
-                    || CommandNames.DELETE.GetString().AsSpan().SequenceEqual(command))
+                if (CommandNames.GET.AsCharSpan().SequenceEqual(command) 
+                    || CommandNames.DELETE.AsCharSpan().SequenceEqual(command))
                 {
                     return new CommandParserResult<char>(command, key, ReadOnlySpan<char>.Empty);
                 }
@@ -50,8 +42,8 @@ namespace Store
             var valueIndexes = ReadArgumentIndexes(line.Slice(keyIndexes.end), keyIndexes.end, delimiter);
             if (valueIndexes.start == -1)
             {
-                if (CommandNames.GET.GetString().AsSpan().SequenceEqual(command)
-                    || CommandNames.DELETE.GetString().AsSpan().SequenceEqual(command))
+                if (CommandNames.GET.AsCharSpan().SequenceEqual(command)
+                    || CommandNames.DELETE.AsCharSpan().SequenceEqual(command))
                 {
                     return new CommandParserResult<char>(command, key, ReadOnlySpan<char>.Empty);
                 }
@@ -69,7 +61,7 @@ namespace Store
                 return new CommandParserResult<char>();
             }
 
-            if (CommandNames.SET.GetString().AsSpan().SequenceEqual(command))
+            if (CommandNames.SET.AsCharSpan().SequenceEqual(command))
             {
                 return new CommandParserResult<char>(command, key, value);
             }
